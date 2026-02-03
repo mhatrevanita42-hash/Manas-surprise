@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Manas 💛🧿</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #ffd54f, #ff8f00);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Card styling */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+.card h2 {
+    color: #ff8f00;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+/* Buttons */
+button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    margin: 10px;
+}
+
+#yes {
+    background: #ff8f00;
+    color: white;
+}
+
+#no {
+    background: #ddd;
+    position: absolute;
+}
+
+/* Hidden class */
+.hidden {
+    display: none;
+}
+
+/* Image styling */
+.card img {
+    width: 160px;
+    border-radius: 15px;
+    margin-top: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Heartbeat animation for suspense */
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+#suspense h2 {
+    animation: beat 1s infinite;
+}
+
+/* Floating emojis */
+.float {
+    position: fixed;
+    bottom: -10px;
+    font-size: 22px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- QUESTION CARD -->
+<div class="card" id="question">
+    <h2>Manas 😏💛<br>Will you be mine forever? 🧿</h2>
+    <button id="yes">Yes 😘</button>
+    <button id="no">No 🥺</button>
+</div>
+
+<!-- SUSPENSE CARD -->
+<div class="card hidden" id="suspense">
+    <h2>Oops Manas… 💛</h2>
+    <p>Shittt Abb toh #proudjorukagulam hi rehna pdega 💅🧿</p>
+</div>
+
+<!-- RESULT CARD -->
+<div class="card hidden" id="result">
+    <h2>I knew it Babyyyyyy 😁💋🧿💛</h2>
+    <p id="loveText"></p>
+    <img src="/index.html/Snapchat-1173251768.jpg">
+    <p><b>I am sorry 💛<br>Majhhh Baallll 🥺</b></p>
+</div>
+
+<!-- Music -->
+<audio id="loveSong">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<!-- Confetti library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const question = document.getElementById("question");
+const suspense = document.getElementById("suspense");
+const result = document.getElementById("result");
+
+// Make NO button escape
+function moveNo() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 120);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", e => { e.preventDefault(); moveNo(); });
+
+// YES button click = suspense + confetti + typewriter
+yesBtn.addEventListener("click", () => {
+    question.classList.add("hidden");
+    suspense.classList.remove("hidden");
+
+    document.getElementById("loveSong").play();
+
+    setTimeout(() => {
+        suspense.classList.add("hidden");
+        result.classList.remove("hidden");
+
+        // Confetti
+        confetti({
+            particleCount: 220,
+            spread: 100,
+            origin: { y: 0.6 }
+        });
+
+        // Floating emojis
+        setInterval(createFloat, 300);
+
+        // Typewriter effect
+        const text = "I love you bhondu 💛💋🧿 Forever means FOREVER 😚🫂🐥";
+        let i = 0;
+        const typing = setInterval(() => {
+            document.getElementById("loveText").innerHTML += text.charAt(i);
+            i++;
+            if (i === text.length) clearInterval(typing);
+        }, 90);
+
+    }, 3000); // 3 sec suspense
+});
+
+// Floating emoji function
+function createFloat() {
+    const el = document.createElement("div");
+    el.classList.add("float");
+    const emojis = ["💛","🧿","😘"];
+    el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (4 + Math.random()*3) + "s";
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 6000);
+}
+</script>
+
+</body>
+</html>
